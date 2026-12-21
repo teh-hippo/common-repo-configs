@@ -50,11 +50,10 @@
   ],
 
   // Transitive CVEs live only in the lock file and Renovate cannot target them directly;
-  // a DAILY relock is the vanilla, autonomous path that clears them (overrides
-  // best-practices' weekly lock-file maintenance). Applies to uv.lock, Cargo.lock, etc.
+  // a weekly relock clears them, alongside the weekly batch. Dependabot alerts flag them sooner.
   lockFileMaintenance: {
     enabled: true,
-    schedule: ["before 6am"],
+    schedule: ["before 6am on monday"],
     automerge: true,
     // A relock has no single release behind it, so it carries no release timestamp. Since
     // Renovate 42 a missing timestamp counts as "not yet aged", which pins the
@@ -64,6 +63,12 @@
 
   packageRules: [
     {
+      description: "Housekeeping reaches no user, so batch it into one weekly PR. Majors stay separate so one breaking upgrade cannot stall the batch; rules below exempt release-cutting updates.",
+      matchUpdateTypes: ["minor", "patch", "digest", "pin", "pinDigest"],
+      groupName: "weekly housekeeping",
+      schedule: ["before 6am on monday"],
+    },
+    {
       description: "Runtime deps trigger a patch release so downstream users receive the update.",
       matchDepTypes: [
         "dependencies",
@@ -72,6 +77,8 @@
         "peerDependencies",
       ],
       semanticCommitType: "fix",
+      groupName: null,
+      schedule: ["at any time"],
     },
     {
       description: "Reusable-workflow dependency updates trigger a patch release for immutable consumers.",
@@ -81,6 +88,8 @@
         ".github/workflows/security-audit.yml",
       ],
       semanticCommitType: "fix",
+      groupName: null,
+      schedule: ["at any time"],
     },
     {
       description: "Cargo: keep bumps lock-file-only so a stray range never forces manifest churn.",
@@ -102,6 +111,8 @@
   // Security lands immediately, ungrouped, and auto-merges on its own green CI, so a
   // routine or lock-file PR failure can never block a security fix.
   vulnerabilityAlerts: {
+    groupName: null,
+    schedule: ["at any time"],
     minimumReleaseAge: null,
     automerge: true,
   },

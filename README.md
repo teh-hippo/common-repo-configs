@@ -24,10 +24,10 @@ Each managed repository extends the base preset directly. All rules live in `ren
 - Built on `config:best-practices`, `:enableVulnerabilityAlertsWithLabel`, `:semanticCommits`, `:rebaseStalePrs`.
 - Renovate-managed automerge enabled. Renovate merges on its next hosted run once every check is green. GitHub native auto-merge is deliberately not used: it gates only on the required checks, and several repositories require a subset of their CI, so it can merge before the real tests finish.
 - Security vulnerabilities are raised immediately, ungrouped, and merged as soon as CI passes.
-- Routine updates flow continuously and auto-merge on green CI.
+- Routine minor, patch, digest and pin updates are batched into one PR every Monday before 6am and auto-merge on green CI. Majors get their own PRs so a breaking upgrade cannot stall the batch.
 - Forks are processed (`forkProcessing: enabled`).
-- Lockfile maintenance runs daily and auto-merges — the autonomous path that clears transitive-only (lockfile) CVEs.
-- No artificial grouping. Each dep gets its own PR so a single failing dep cannot block others.
+- Lockfile maintenance runs weekly (Monday before 6am) and auto-merges — the autonomous path that clears transitive-only (lockfile) CVEs. Dependabot alerts flag them sooner.
+- Release-cutting updates (runtime deps and reusable-workflow deps) stay ungrouped and land as soon as they pass the soak.
 - OSV vulnerability alerts enabled to broaden coverage beyond GHSA.
 - 3-day release-age soak on routine updates (mitigates supply-chain attacks and quickly-unpublished releases). Vulnerability PRs bypass the soak.
 - Pin and digest updates also bypass the soak: they carry no new source, and a rebuilt tag would otherwise re-pin a fresh digest and reset the age clock indefinitely.
@@ -50,7 +50,6 @@ the required evidence.
 | Source | Commit type | Triggers a release? |
 | --- | --- | --- |
 | Runtime dep update (`dependencies`, `peerDependencies`, etc.) | `fix(deps)` | Yes |
-| Home Assistant `manifest.json` requirement update | `fix(deps)` | Yes |
 | Dev/test/build tooling update | `chore(deps)` | No |
 | GitHub Actions update | `chore(deps)` | No |
 | Dependency update in `mdbook.yml`, `rust-release.yml`, or `security-audit.yml` | `fix(deps)` | Yes |
