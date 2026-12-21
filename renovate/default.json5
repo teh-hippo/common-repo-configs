@@ -19,7 +19,7 @@
 
   // Off by design: cosmetic for a fully-autonomous estate, and blind to transitive-lockfile
   // CVEs anyway (its OSV summary is direct-deps-only). The signal is GitHub's Dependabot alert.
-  dependencyDashboard: false,
+  dependencyDashboard: { enabled: false },
 
   // Broaden vulnerability detection beyond GHSA (covers PyPI / Go / Cargo earlier).
   osvVulnerabilityAlerts: true,
