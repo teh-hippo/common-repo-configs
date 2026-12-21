@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.5.23](https://github.com/teh-hippo/common-repo-configs/compare/v3.5.22...v3.5.23) (2026-12-21)
+
+
+### Bug Fixes
+
+* **workflows:** re-pin rust-toolchain to its rewritten stable branch ([7e1fc86](https://github.com/teh-hippo/common-repo-configs/commit/7e1fc8691e349249d24259527116161e3da93c13))
+
 ## [3.5.22](https://github.com/teh-hippo/common-repo-configs/compare/v3.5.21...v3.5.22) (2026-11-27)
 
 
