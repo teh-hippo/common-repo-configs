@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.5.24](https://github.com/teh-hippo/common-repo-configs/compare/v3.5.23...v3.5.24) (2026-12-21)
+
+
+### Bug Fixes
+
+* **renovate:** batch routine updates into one weekly PR ([437c73c](https://github.com/teh-hippo/common-repo-configs/commit/437c73cbef7d210a0c69af852e022f943b344b18))
+
 ## [3.5.23](https://github.com/teh-hippo/common-repo-configs/compare/v3.5.22...v3.5.23) (2026-12-21)
 
 
