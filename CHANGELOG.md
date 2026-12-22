@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.5.25](https://github.com/teh-hippo/common-repo-configs/compare/v3.5.24...v3.5.25) (2026-12-22)
+
+
+### Bug Fixes
+
+* **deps:** update actions/upload-pages-artifact digest to 184611a ([#300](https://github.com/teh-hippo/common-repo-configs/issues/300)) ([8aaf6a7](https://github.com/teh-hippo/common-repo-configs/commit/8aaf6a7af09ae9ed88d42becf4dace6ee741677f))
+
 ## [3.5.24](https://github.com/teh-hippo/common-repo-configs/compare/v3.5.23...v3.5.24) (2026-12-21)
 
 
