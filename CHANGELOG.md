@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.5.31](https://github.com/teh-hippo/common-repo-configs/compare/v3.5.30...v3.5.31) (2026-12-26)
+
+
+### Bug Fixes
+
+* **deps:** update taiki-e/upload-rust-binary-action digest to 9c415d4 ([#311](https://github.com/teh-hippo/common-repo-configs/issues/311)) ([dcd25f4](https://github.com/teh-hippo/common-repo-configs/commit/dcd25f4d6ad5e984a2eb36e4f6a2ab262dfbf777))
+
 ## [3.5.30](https://github.com/teh-hippo/common-repo-configs/compare/v3.5.29...v3.5.30) (2026-12-26)
 
 
