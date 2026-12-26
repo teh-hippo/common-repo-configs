@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.5.29](https://github.com/teh-hippo/common-repo-configs/compare/v3.5.28...v3.5.29) (2026-12-26)
+
+
+### Bug Fixes
+
+* **deps:** update taiki-e/install-action digest to 22bcfa5 ([#308](https://github.com/teh-hippo/common-repo-configs/issues/308)) ([c7bd7c6](https://github.com/teh-hippo/common-repo-configs/commit/c7bd7c69c5c1f6229d64efc50636abb8793baf7d))
+
 ## [3.5.28](https://github.com/teh-hippo/common-repo-configs/compare/v3.5.27...v3.5.28) (2026-12-24)
 
 
